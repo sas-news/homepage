@@ -1,7 +1,6 @@
 ---
 import { Image } from "astro:assets";
 import Story from "@/components/Story.astro";
-import Tate from "@/components/Tate.astro";
 import { accounts, ads, articles, boxes, email, skills, stories, taglines } from "@/data";
 import Layout from "@/layouts/Layout.astro";
 
@@ -87,26 +86,14 @@ const day = format("ja-JP", { month: "long", day: "numeric" });
             {ads.map((ad) => (
                 <section>
                     <a href={ad.url} class="art" aria-label={ad.name}>
-                        {ad.image && (
-                            <Image
-                                src={ad.image}
-                                alt={ad.alt}
-                                format="avif"
-                                quality={55}
-                                widths={[450, 900]}
-                                sizes="(width < 700px) 100vw, 448px"
-                            />
-                        )}
-                        {ad.copy && (
-                            <span class="copy">
-                                {ad.copy.map((line) => (
-                                    <span>
-                                        <Tate text={line} />
-                                    </span>
-                                ))}
-                                <small>{ad.note}</small>
-                            </span>
-                        )}
+                        <Image
+                            src={ad.image}
+                            alt={ad.alt}
+                            format="avif"
+                            quality={55}
+                            widths={[400, 800]}
+                            sizes="(width < 700px) 100vw, (width < 1240px) 234px, 392px"
+                        />
                     </a>
                     <p>
                         <a href={ad.url}>

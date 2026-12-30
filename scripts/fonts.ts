@@ -19,7 +19,7 @@ const gothic = [
     Object.values(boxes),
     taglines,
 ];
-const bold = [stories.map((s) => s.subhead), ads.map((ad) => ad.copy)];
+const bold = [stories.map((s) => s.subhead)];
 
 const fonts = [
     ["mincho", "noto-serif-jp", 500, source],

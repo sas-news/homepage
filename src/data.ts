@@ -7,6 +7,7 @@ import sasWatch from "@/assets/img/works/sas-watch.webp";
 import shinbun from "@/assets/img/works/shinbun.webp";
 import webspatialCompat from "@/assets/img/works/webspatial-compat.webp";
 import yuragoo from "@/assets/img/works/yuragoo.webp";
+import wikipediaSoccer from "@/assets/img/works/wikipedia-soccer.webp";
 
 export interface Link {
     label: string;
@@ -150,8 +151,8 @@ export const ads = [
     {
         name: "Wikipedia Soccer",
         kind: "2人対戦ゲーム",
-        copy: ["リンクをたどって", "先にゴールへ。"],
-        note: "二人で同じページを引っぱり合うWikipediaゲーム",
+        image: wikipediaSoccer,
+        alt: "サッカー場に見立てた図。寿司から始まり、江戸時代、米、ピザ、東京都、夏と記事をたどってゴールの花火へ向かう。リンクをたどって、逆転！",
         url: "https://wiki-soccer.sasnews.dev",
         repo: "https://github.com/sas-news/Wikipedia-Soccer",
     },
