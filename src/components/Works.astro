@@ -1,0 +1,115 @@
+---
+import { Image } from "astro:assets";
+import { briefs, pastWorks, works } from "@/data";
+import WorkText from "./WorkText.astro";
+---
+
+<section>
+    <h2>制作</h2>
+    <ul class="works">
+        {works.map((work) => (
+            <li>
+                <Image
+                    src={work.image}
+                    alt={work.alt}
+                    widths={[400, 800]}
+                    sizes="(width < 600px) 100vw, 400px"
+                />
+                <WorkText work={work} />
+            </li>
+        ))}
+    </ul>
+    <ul class="briefs">
+        {briefs.map((work) => (
+            <li>
+                <WorkText work={work} />
+            </li>
+        ))}
+    </ul>
+</section>
+
+<section>
+    <h2>これまでの制作</h2>
+    <ul class="past">
+        {pastWorks.map((work) => (
+            <li>
+                <Image
+                    src={work.image}
+                    alt={work.alt}
+                    widths={[300, 600]}
+                    sizes="(width < 600px) 50vw, 300px"
+                />
+                <WorkText work={work} />
+            </li>
+        ))}
+    </ul>
+</section>
+
+<style>
+    ul {
+        list-style: none;
+        display: grid;
+        gap: 2rem;
+    }
+    li {
+        position: relative;
+        min-width: 0;
+    }
+    /* 段の間の罫線 */
+    li::before {
+        content: "";
+        position: absolute;
+        inset-block: 0;
+        left: -1rem;
+        border-left: 1px solid var(--rule);
+    }
+    ul {
+        overflow: hidden;
+    }
+    .works {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .briefs,
+    .past {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+    .briefs {
+        margin-top: 2rem;
+        padding-top: 1.5rem;
+        border-top: 1px solid var(--rule);
+    }
+    .briefs,
+    .past {
+        --h3: 1.0625rem;
+        font-size: 0.9375rem;
+    }
+    img {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 16 / 9;
+        object-fit: cover;
+        object-position: top;
+        margin-bottom: 0.9rem;
+        outline: 1px solid var(--rule);
+        outline-offset: -1px;
+    }
+    @media (width < 960px) {
+        .works,
+        .briefs,
+        .past {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+    }
+    @media (width < 600px) {
+        .works,
+        .briefs {
+            grid-template-columns: minmax(0, 1fr);
+        }
+        .briefs {
+            gap: 1.25rem;
+        }
+        .past {
+            gap: 1.5rem 2rem;
+        }
+    }
+</style>

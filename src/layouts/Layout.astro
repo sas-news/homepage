@@ -1,14 +1,15 @@
 ---
-import "@styles/global.css";
+import "@/assets/styles/global.css";
 
 const {
     title = "SAS新聞 | Official Site",
-    description = "SAS新聞の公式サイトです。私の制作物やスキル、SNSリンクなどを掲載しています。",
+    description = "SAS新聞の公式サイトです。制作物、技術記事、SNSへのリンクを載せています。",
 } = Astro.props;
 const permalink = Astro.url.href;
 const ogpImage = new URL("/ogp.png", Astro.site).href;
 ---
 
+<!doctype html>
 <html lang="ja">
     <head>
         <meta charset="utf-8" />
@@ -22,6 +23,7 @@ const ogpImage = new URL("/ogp.png", Astro.site).href;
         <meta name="generator" content={Astro.generator} />
         <title>{title}</title>
         <meta name="description" content={description} />
+        <link rel="canonical" href={permalink} />
 
         <!-- OGP -->
         <meta property="og:title" content={title} />

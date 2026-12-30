@@ -1,0 +1,258 @@
+---
+import { Image } from "astro:assets";
+import background from "@/assets/img/background.png";
+import logo from "@/assets/img/logo.webp";
+import { accounts, lead } from "@/data";
+import Icon from "./Icon.astro";
+import WorkText from "./WorkText.astro";
+---
+
+<div class="front">
+    <header>
+        <Image src={background} alt="" class="ground" loading="eager" />
+        <h1>SAS新聞</h1>
+        <div class="profile">
+            <Image src={logo} alt="" width={72} densities={[1, 2]} class="logo" loading="eager" />
+            <p>
+                Webに沈む
+                <wbr />
+                高校3年生
+            </p>
+        </div>
+        <ul>
+            {accounts.map((account) => (
+                <li>
+                    <a href={account.url} rel="me">
+                        <Icon name={account.icon} />
+                        <span>{account.name}</span>
+                    </a>
+                </li>
+            ))}
+        </ul>
+        <p class="load" id="load" hidden></p>
+    </header>
+
+    <article>
+        <p class="headline">
+            {lead.headline.map((line) => (
+                <span>{line}</span>
+            ))}
+        </p>
+        <a href={lead.url} class="picture" tabindex="-1" aria-hidden="true">
+            <Image
+                src={lead.image}
+                alt={lead.alt}
+                widths={[480, 800, 1200]}
+                sizes="(width < 800px) 100vw, 800px"
+                loading="eager"
+                fetchpriority="high"
+            />
+        </a>
+        <div class="text">
+            <WorkText work={lead} />
+        </div>
+    </article>
+</div>
+
+<script>
+    addEventListener("load", () => {
+        const el = document.getElementById("load")!;
+        el.textContent = `${Math.round(performance.now())}ミリ秒で配達`;
+        el.hidden = false;
+    });
+</script>
+
+<style>
+    .front {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 13rem;
+        gap: 2rem;
+    }
+    header {
+        grid-column: 2;
+        grid-row: 1;
+        position: relative;
+        isolation: isolate;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 1.25rem;
+        padding: 1.5rem 1rem 1rem;
+        border: 1px solid var(--ink);
+    }
+    .ground {
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        opacity: 0.55;
+    }
+    h1 {
+        writing-mode: vertical-rl;
+        text-orientation: upright;
+        font-family: "Title", "Hiragino Mincho ProN", "Yu Mincho", serif;
+        font-weight: 800;
+        font-size: 5.5rem;
+        line-height: 1;
+        letter-spacing: -0.06em;
+    }
+    .profile {
+        display: grid;
+        justify-items: center;
+        gap: 0.6rem;
+        font-weight: 700;
+        text-align: center;
+        white-space: nowrap;
+    }
+    .logo {
+        width: 72px;
+        height: 72px;
+        border-radius: 50%;
+        background: #fff;
+    }
+    ul {
+        align-self: stretch;
+        margin-top: auto;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        list-style: none;
+    }
+    li a {
+        display: flex;
+        align-items: center;
+        gap: 0.45rem;
+        min-height: 44px;
+        padding-inline: 0.35rem;
+        font-size: 0.9375rem;
+        text-decoration: none;
+    }
+    li a:hover {
+        text-decoration: underline;
+    }
+    .load {
+        font-size: 0.8125rem;
+    }
+
+    article {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 1.25rem 1.5rem;
+        grid-template-rows: minmax(0, 1fr) auto;
+    }
+    .headline {
+        grid-column: 2;
+        writing-mode: vertical-rl;
+        font-weight: 800;
+        font-size: clamp(2.5rem, 5vw, 3.9rem);
+        line-height: 1.2;
+        white-space: nowrap;
+    }
+    .headline span {
+        display: block;
+    }
+    .headline span + span {
+        padding-top: 1em;
+    }
+    .picture {
+        grid-column: 1;
+        grid-row: 1;
+    }
+    .picture {
+        position: relative;
+    }
+    .picture img {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: 20%;
+    }
+    .text {
+        grid-column: 1 / -1;
+        max-width: 46rem;
+    }
+
+    @media (width < 1100px) {
+        .picture img {
+            object-position: 57%;
+        }
+    }
+    @media (width < 800px) {
+        .front {
+            grid-template-columns: minmax(0, 1fr);
+            gap: 1.5rem;
+        }
+        header {
+            grid-column: 1;
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) auto;
+            gap: 0.75rem 1rem;
+            padding: 1.25rem 1rem 0.5rem;
+        }
+        h1 {
+            writing-mode: horizontal-tb;
+            font-size: clamp(2.9rem, 15vw, 5rem);
+            align-self: center;
+            white-space: nowrap;
+        }
+        .profile {
+            justify-items: start;
+            text-align: left;
+            grid-row: 2;
+        }
+        .logo {
+            position: absolute;
+            top: 1.25rem;
+            right: 1rem;
+            width: 64px;
+            height: 64px;
+        }
+        ul {
+            grid-column: 1 / -1;
+            grid-template-columns: repeat(4, auto);
+            justify-content: space-between;
+        }
+        li a {
+            padding-inline: 0;
+        }
+        .load {
+            grid-row: 2;
+            grid-column: 2;
+            align-self: center;
+        }
+        article {
+            grid-template: auto / minmax(0, 1fr);
+            gap: 1rem;
+        }
+        .headline {
+            grid-column: 1;
+            writing-mode: horizontal-tb;
+            font-size: clamp(1.75rem, 8.6vw, 3.25rem);
+            white-space: normal;
+        }
+        .headline span + span {
+            padding-top: 0;
+        }
+        .picture {
+            grid-row: auto;
+        }
+        .picture img {
+            position: static;
+            height: auto;
+        }
+    }
+    @media (width < 360px) {
+        .load {
+            display: none;
+        }
+    }
+    @media (prefers-color-scheme: dark) {
+        .ground {
+            filter: invert(1);
+            opacity: 0.35;
+        }
+    }
+</style>

@@ -1,0 +1,89 @@
+---
+import { articles, skills } from "@/data";
+
+const format = (date: string) => date.replaceAll("-", ".");
+---
+
+<div class="notes">
+    <section>
+        <h2>記事</h2>
+        <ul>
+            {articles.map((article) => (
+                <li>
+                    <a href={article.url}>{article.title}</a>
+                    <span>
+                        <time datetime={article.date}>{format(article.date)}</time> {article.site}
+                    </span>
+                </li>
+            ))}
+        </ul>
+        <p class="more">
+            続きは<a href="https://zenn.dev/sasnews">Zenn</a>と
+            <a href="https://qiita.com/SASNEWS">Qiita</a>で。
+        </p>
+    </section>
+    <section>
+        <h2>使っているもの</h2>
+        <dl>
+            {skills.map((skill) => (
+                <div>
+                    <dt>{skill.label}</dt>
+                    <dd>{skill.items}</dd>
+                </div>
+            ))}
+        </dl>
+    </section>
+</div>
+
+<style>
+    .notes {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 3rem;
+    }
+    ul {
+        list-style: none;
+    }
+    li,
+    dl div {
+        padding-block: 0.8rem;
+        border-bottom: 1px solid var(--rule);
+    }
+    li:first-child,
+    dl div:first-child {
+        padding-top: 0;
+    }
+    li a {
+        display: block;
+        font-weight: 700;
+        text-decoration: none;
+    }
+    li a:hover {
+        text-decoration: underline;
+    }
+    li span {
+        font-size: 0.875rem;
+        color: var(--sub);
+    }
+    .more {
+        margin-top: 0.9rem;
+    }
+    dl div {
+        display: grid;
+        grid-template-columns: 8rem minmax(0, 1fr);
+        gap: 0 1rem;
+    }
+    dt {
+        font-weight: 700;
+    }
+    @media (width < 800px) {
+        .notes {
+            grid-template-columns: minmax(0, 1fr);
+        }
+    }
+    @media (width < 480px) {
+        dl div {
+            grid-template-columns: minmax(0, 1fr);
+        }
+    }
+</style>
