@@ -7,7 +7,9 @@
     "build": "bun run fonts && astro check && astro build",
     "preview": "astro preview",
     "astro": "astro",
-    "fonts": "bun scripts/fonts.ts"
+    "fonts": "bun scripts/fonts.ts",
+    "articles": "bun scripts/articles.ts",
+    "new-issue": "bun scripts/new-issue.ts"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.8",

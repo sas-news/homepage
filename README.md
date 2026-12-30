@@ -21,10 +21,28 @@ src/
 
 ## 掲載内容の更新
 
-`src/data.ts` を編集します。画像は `src/assets/img/works/` に置きます。
+| ファイル | 中身 |
+| --- | --- |
+| `src/data.ts` | 1面の内容。自由に置き換えてよい |
+| `src/catalog.ts` | 全作品の目録。足すだけで、消さない |
+| `src/articles.json` | 全記事の目録。`bun run articles` でZennとQiitaから足す |
+| `public/issues/` | 過去の1面。書き換えない |
+
+作品の画像は `src/assets/img/works/` に置きます。
+
+### 1面を新しくする
+
+```bash
+bun run new-issue 2027-01-15
+```
+
+今の1面を文章、画像、書体ごと `public/issues/` に残し、発行日を新しくします。そのあと `src/data.ts` を書き換えます。
+新しい作品は、先に `src/catalog.ts` に加えてください。ないとビルドが止まります。1面から外した作品も、目録とバックナンバーは `/archive/` から見られます。
+
+誤字などを直すだけなら、`new-issue` は使わずそのまま直します。
 
 PC版は大きさの決まった1枚の紙面です。文章を増減したら、枠からあふれたり空いたりしていないか確かめてください。
-書体は、使っている文字だけを `scripts/fonts.ts` が抜き出します。`bun run dev` と `bun run build` で自動的に実行されます。文字を足したのに別の書体で出るときは `bun run fonts` を実行してください。
+書体は、使っている文字だけを `scripts/fonts.ts` が抜き出します。文字を足したのに別の書体で出るときは `bun run fonts` を実行してください。
 
 ## 開発方法
 

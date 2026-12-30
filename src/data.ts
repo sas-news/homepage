@@ -9,6 +9,9 @@ import webspatialCompat from "@/assets/img/works/webspatial-compat.webp";
 import yuragoo from "@/assets/img/works/yuragoo.webp";
 import wikipediaSoccer from "@/assets/img/works/wikipedia-soccer.webp";
 
+/** 発行日。号を改めるときは手で直さず、bun run new-issue を使う */
+export const issued = "2026-12-30";
+
 export interface Link {
     label: string;
     url: string;
@@ -162,7 +165,12 @@ export const ads = [
 export const taglines = ["Webに沈む高校3年生の", "作品を載せる個人サイト"];
 
 /** 囲みの見出し */
-export const boxes = { accounts: "連絡先", articles: "書いた記事", skills: "使う技術" };
+export const boxes = {
+    accounts: "連絡先",
+    articles: "書いた記事",
+    skills: "使う技術",
+    all: "全作品と全記事",
+};
 
 export const accounts = [
     { name: "GitHub", id: "sas-news", url: "https://github.com/sas-news" },
@@ -173,7 +181,7 @@ export const accounts = [
 
 export const email = "contact@sasnews.dev";
 
-/** 新しい順 */
+/** 1面に載せる記事。全記事は articles.json にある */
 export const articles = [
     {
         title: "ConoHa APIでVPSを生やしては消したい",
@@ -190,10 +198,6 @@ export const articles = [
     {
         title: "全力で爆速にするAstro",
         url: "https://zenn.dev/sasnews/articles/5a0f8d40b889d5",
-    },
-    {
-        title: "EV3のOSと言語を完全に理解する",
-        url: "https://zenn.dev/sasnews/articles/c98fd688200a6d",
     },
 ];
 

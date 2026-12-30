@@ -1,9 +1,14 @@
 ---
-import gothic from "@/assets/fonts/gothic-japanese.woff2?url";
-import mincho from "@/assets/fonts/mincho-japanese.woff2?url";
 import "@/assets/styles/global.css";
 
+interface Props {
+    title?: string;
+    description?: string;
+    /** 先に読み込む書体 */
+    fonts: string[];
+}
 const {
+    fonts,
     title = "SAS新聞 | Official Site",
     description = "SAS新聞の公式サイトです。制作物、技術記事、SNSへのリンクを載せています。",
 } = Astro.props;
@@ -16,7 +21,7 @@ const ogpImage = new URL("/ogp.png", Astro.site).href;
     <head>
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
-        {[mincho, gothic].map((href) => (
+        {fonts.map((href) => (
             <link rel="preload" href={href} as="font" type="font/woff2" crossorigin />
         ))}
 

@@ -1,11 +1,23 @@
 ---
 import { Image } from "astro:assets";
+import { existsSync, readdirSync } from "node:fs";
+import gothic from "@/assets/fonts/front-gothic-japanese.woff2?url";
+import mincho from "@/assets/fonts/front-mincho-japanese.woff2?url";
+import "@/assets/styles/fonts-front.css";
+import { works } from "@/catalog";
 import Story from "@/components/Story.astro";
-import { accounts, ads, articles, boxes, email, skills, stories, taglines } from "@/data";
+import { accounts, ads, articles, boxes, email, issued, skills, stories, taglines } from "@/data";
 import Layout from "@/layouts/Layout.astro";
 
 // 連絡先のemail_offは、Cloudflareが復号用のスクリプトを足すのを防ぐ
-const now = new Date();
+const now = new Date(`${issued}T00:00:00+09:00`);
+const number =
+    (existsSync("public/issues")
+        ? readdirSync("public/issues").filter((name) => /^\d{4}-/.test(name)).length
+        : 0) + 1;
+for (const { name } of [...stories, ...ads])
+    if (!works.some((work) => work.name === name))
+        throw new Error(`「${name}」が src/catalog.ts の目録にありません`);
 const format = (locale: string, options: Intl.DateTimeFormatOptions) =>
     new Intl.DateTimeFormat(locale, { timeZone: "Asia/Tokyo", ...options }).format(now);
 const year = format("ja-JP", { year: "numeric" });
@@ -14,11 +26,11 @@ const weekday = format("ja-JP", { weekday: "long" });
 const day = format("ja-JP", { month: "long", day: "numeric" });
 ---
 
-<Layout>
+<Layout fonts={[mincho, gothic]}>
     <div class="sheet">
         <p class="margin">
             <span>
-                {year}({era}) {weekday}発行
+                {year}({era}) {weekday} 第{number}号
             </span>
             <span id="load"></span>
             <span>SAS新聞 (1)</span>
@@ -66,6 +78,11 @@ const day = format("ja-JP", { month: "long", day: "numeric" });
                                 <a href={article.url}>{article.title}</a>
                             </li>
                         ))}
+                        <li>
+                            <a href="/archive/">
+                                <b>{boxes.all}</b>
+                            </a>
+                        </li>
                     </ul>
                 </section>
                 <section>

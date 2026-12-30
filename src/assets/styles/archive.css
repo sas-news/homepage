@@ -1,0 +1,76 @@
+/* 目録。探しやすさを優先し、横組みにする */
+.archive header {
+    margin: 14px 0 20px;
+    padding: 14px;
+}
+.archive h1 {
+    display: block;
+    width: auto;
+    padding: 12px;
+    border: 0;
+    writing-mode: horizontal-tb;
+    font: 900 clamp(30px, 8vw, 60px) / 1.2 var(--gothic);
+    letter-spacing: 0;
+}
+.archive main {
+    display: grid;
+    gap: 32px;
+}
+.archive h2 {
+    padding: 2px 10px;
+    background: var(--ink);
+    color: var(--paper);
+    font: 900 20px/1.6 var(--gothic);
+}
+.archive .issues {
+    margin-top: 32px;
+}
+.archive h3 {
+    margin-top: 16px;
+    border-bottom: 2px solid var(--ink);
+    font: 900 18px/1.6 var(--gothic);
+}
+.archive p {
+    text-wrap: pretty;
+}
+.archive li {
+    padding: 10px 0;
+    border-bottom: 1px dotted var(--ink);
+}
+.archive .name,
+.archive .repo {
+    font-family: var(--gothic);
+    font-weight: 900;
+}
+.archive .name {
+    font-size: 17px;
+}
+.archive .repo {
+    display: inline-block;
+    padding: 6px 0;
+    font-size: 14px;
+}
+.archive .article {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+}
+.archive .article span {
+    flex: none;
+    font-size: 13px;
+}
+.archive .margin a {
+    font-family: var(--gothic);
+    font-weight: 900;
+}
+@media (width >= 900px) {
+    .archive.sheet {
+        width: auto;
+        max-width: 1080px;
+    }
+    .archive main {
+        grid-template-columns: 1fr 1fr;
+        gap: 40px;
+    }
+}
