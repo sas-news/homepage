@@ -1,12 +1,11 @@
 /* 目録。探しやすさを優先し、横組みにする */
 .archive header {
     margin: 14px 0 20px;
-    padding: 14px;
 }
 .archive h1 {
     display: block;
     width: auto;
-    padding: 12px;
+    padding: 24px 12px;
     border: 0;
     writing-mode: horizontal-tb;
     font: 900 clamp(30px, 8vw, 60px) / 1.2 var(--gothic);
@@ -32,6 +31,7 @@
 }
 .archive p {
     text-wrap: pretty;
+    word-break: auto-phrase;
 }
 .archive li {
     padding: 10px 0;
