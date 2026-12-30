@@ -1,9 +1,9 @@
 ---
-// 縦組みの文字列。2桁の数字は縦中横、1桁は全角にする
+// 縦組みの文字列。1桁の数字は全角、2桁は縦中横にする。「Quest 2」のような英字の続きは欧文のまま
 interface Props {
     text: string;
 }
-const parts = Astro.props.text.split(/((?<![\dA-Za-z.])\d{1,2}(?![\dA-Za-z.]))/);
+const parts = Astro.props.text.split(/((?<![\dA-Za-z.]|[A-Za-z] )\d{1,2}(?![\dA-Za-z.]))/);
 ---
 
 {parts.map((part, i) => {

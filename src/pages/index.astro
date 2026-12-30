@@ -2,7 +2,7 @@
 import { Image } from "astro:assets";
 import Story from "@/components/Story.astro";
 import Tate from "@/components/Tate.astro";
-import { accounts, ads, articles, email, skills, stories } from "@/data";
+import { accounts, ads, articles, boxes, email, skills, stories, taglines } from "@/data";
 import Layout from "@/layouts/Layout.astro";
 
 // 連絡先のemail_offは、Cloudflareが復号用のスクリプトを足すのを防ぐ
@@ -11,15 +11,15 @@ const format = (locale: string, options: Intl.DateTimeFormatOptions) =>
     new Intl.DateTimeFormat(locale, { timeZone: "Asia/Tokyo", ...options }).format(now);
 const year = format("ja-JP", { year: "numeric" });
 const era = format("ja-JP-u-ca-japanese", { era: "long", year: "numeric" });
-const day = format("ja-JP", { month: "long", day: "numeric" });
 const weekday = format("ja-JP", { weekday: "long" });
+const day = format("ja-JP", { month: "long", day: "numeric" });
 ---
 
 <Layout>
     <div class="sheet">
         <p class="margin">
             <span>
-                {year}({era}){day} {weekday}
+                {year}({era}) {weekday}発行
             </span>
             <span id="load"></span>
             <span>SAS新聞 (1)</span>
@@ -29,10 +29,11 @@ const weekday = format("ja-JP", { weekday: "long" });
             <header>
                 <h1>SAS新聞</h1>
                 <p class="date">{day}</p>
-                <p>
-                    {weekday} {year}
+                <p class="tagline">
+                    {taglines[0]}
+                    <br />
+                    {taglines[1]}
                 </p>
-                <p class="tagline">Webに沈む高校3年生</p>
             </header>
 
             {stories.map((story) => (
@@ -40,8 +41,8 @@ const weekday = format("ja-JP", { weekday: "long" });
             ))}
 
             <aside>
-                <section>
-                    <h2>連絡先</h2>
+                <section class="go">
+                    <h2>{boxes.accounts}</h2>
                     <ul class="accounts">
                         {accounts.map((account) => (
                             <li>
@@ -58,8 +59,8 @@ const weekday = format("ja-JP", { weekday: "long" });
                         </li>
                     </ul>
                 </section>
-                <section>
-                    <h2>書いた記事</h2>
+                <section class="go">
+                    <h2>{boxes.articles}</h2>
                     <ul>
                         {articles.map((article) => (
                             <li>
@@ -69,7 +70,7 @@ const weekday = format("ja-JP", { weekday: "long" });
                     </ul>
                 </section>
                 <section>
-                    <h2>使う技術</h2>
+                    <h2>{boxes.skills}</h2>
                     <dl>
                         {skills.map((skill) => (
                             <div>
@@ -131,6 +132,7 @@ const weekday = format("ja-JP", { weekday: "long" });
  * 狭い画面では、本文が収まる最少の段数を求め、最後の段が余らないよう段の丈を詰める。
  * 寸法の読み取りをまとめ、レイアウト計算を数回で済ませる。
  * 最初の描画の前に決めるため、読み込んだその場で実行する。
+ * 700px以上の凧(kite)は、右に並ぶ記事と高さをそろえるため2段以上で組む。
  * charsの下限: 1字の高さは14.08px、段の間は18px。見出しより短くはしない
  */}
 <script is:inline>
@@ -141,6 +143,7 @@ const weekday = format("ja-JP", { weekday: "long" });
             dan: article.querySelector(".dan"),
             spans: article.matches(".lead") ? [] : article.querySelectorAll("h2 a > span"),
             lines: 0,
+            min: 1,
             room: 0,
             head: 0,
             dans: 1,
@@ -161,6 +164,7 @@ const weekday = format("ja-JP", { weekday: "long" });
                 item.lines = Math.round(item.dan.offsetWidth / LINE);
                 item.room = Math.floor(item.body.clientWidth / LINE);
                 item.head = 0;
+                item.min = innerWidth >= 700 && item.body.closest(".kite") ? 2 : 1;
                 for (const span of item.spans) {
                     range.selectNodeContents(span);
                     item.head = Math.max(item.head, range.getBoundingClientRect().height);
@@ -173,7 +177,7 @@ const weekday = format("ja-JP", { weekday: "long" });
                 item.chars = Math.min(13, Math.max(8, Math.ceil(Math.max(least, even))));
             };
             for (const item of items) {
-                plan(item, Math.ceil(item.lines / item.room));
+                plan(item, Math.max(item.min, Math.ceil(item.lines / item.room)));
                 item.dan.style.columnFill = "auto";
                 item.dan.style.width = `${item.room * LINE}px`;
             }

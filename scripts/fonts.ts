@@ -1,7 +1,7 @@
 // 書体ごとに、実際に使う文字だけを抜き出して src/assets/fonts に作る
 import { mkdir, readFile, readdir, writeFile } from "node:fs/promises";
 import subsetFont from "subset-font";
-import { ads, skills, stories } from "../src/data";
+import { accounts, ads, boxes, skills, stories, taglines } from "../src/data";
 
 const files = (await readdir("src", { recursive: true })).filter((f) => /\.(astro|ts)$/.test(f));
 const source = (await Promise.all(files.map((f) => readFile(`src/${f}`, "utf8"))))
@@ -15,7 +15,9 @@ const gothic = [
     stories.map((s) => [s.headline, s.caption, s.links.map((link) => link.label)]),
     ads.map((ad) => ad.name),
     skills.map((skill) => skill.label),
-    "連絡先 書いた記事 使う技術 Webに沈む高校3年生 GitHub X Zenn Qiita",
+    accounts.map((account) => account.name),
+    Object.values(boxes),
+    taglines,
 ];
 const bold = [stories.map((s) => s.subhead), ads.map((ad) => ad.copy)];
 
