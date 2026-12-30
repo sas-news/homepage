@@ -3,10 +3,11 @@
   "type": "module",
   "version": "0.0.1",
   "scripts": {
-    "dev": "astro dev",
-    "build": "astro check && astro build",
+    "dev": "bun run fonts && astro dev",
+    "build": "bun run fonts && astro check && astro build",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "fonts": "bun scripts/fonts.ts"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.8",
@@ -14,9 +15,12 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
-    "@iconify-json/simple-icons": "^1.2.108",
+    "@fontsource/noto-sans-jp": "^6.0.1",
+    "@fontsource/noto-serif-jp": "^6.0.1",
+    "@fontsource/shippori-mincho-b1": "^6.0.1",
     "prettier": "^3.10.3",
     "prettier-plugin-astro": "^1.1.2",
+    "subset-font": "^2.10.0",
     "typescript": "6"
   }
 }

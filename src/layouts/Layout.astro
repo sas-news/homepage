@@ -1,4 +1,6 @@
 ---
+import gothic from "@/assets/fonts/gothic-japanese.woff2?url";
+import mincho from "@/assets/fonts/mincho-japanese.woff2?url";
 import "@/assets/styles/global.css";
 
 const {
@@ -13,7 +15,10 @@ const ogpImage = new URL("/ogp.png", Astro.site).href;
 <html lang="ja">
     <head>
         <meta charset="utf-8" />
-        <meta name="viewport" content="width=device-width" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        {[mincho, gothic].map((href) => (
+            <link rel="preload" href={href} as="font" type="font/woff2" crossorigin />
+        ))}
 
         <link rel="sitemap" href="/sitemap-index.xml" />
 

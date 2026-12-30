@@ -1,234 +1,191 @@
 import type { ImageMetadata } from "astro";
 
-import atArt from "@/assets/img/works/atart.webp";
-import discordPong from "@/assets/img/works/discord-pong.webp";
 import dOp from "@/assets/img/works/d-op.webp";
 import fes78 from "@/assets/img/works/fes78.webp";
 import kitelab from "@/assets/img/works/kitelab.webp";
-import particlePlayground from "@/assets/img/works/particle-playground.webp";
 import sasWatch from "@/assets/img/works/sas-watch.webp";
 import shinbun from "@/assets/img/works/shinbun.webp";
-import superSnsSimulator from "@/assets/img/works/super-sns-simulator.webp";
 import webspatialCompat from "@/assets/img/works/webspatial-compat.webp";
 import yuragoo from "@/assets/img/works/yuragoo.webp";
 
-export interface Work {
+export interface Link {
+    label: string;
+    url: string;
+}
+
+/** 記事。areaは紙面での位置(index.astroのgrid-template-areas) */
+export interface Story {
+    area: "lead" | "kite" | "shinbun" | "watch" | "fes" | "pong" | "art";
     name: string;
-    description: string;
-    tech: string;
-    year: number;
-    /** 動くもの(サイト、デモ)のURL */
-    url?: string;
-    /** GitHubの「所有者/リポジトリ」 */
-    repo?: string;
+    headline: string;
+    subhead?: string;
+    /** 1要素が1段落 */
+    body: string[];
+    links: Link[];
+    image?: ImageMetadata;
+    alt?: string;
+    caption?: string;
 }
 
-export interface PicturedWork extends Work {
-    image: ImageMetadata;
-    alt: string;
-}
-
-export const accounts = [
-    { name: "GitHub", icon: "github", id: "sas-news", url: "https://github.com/sas-news" },
-    { name: "X", icon: "x", id: "sas_shinbun", url: "https://x.com/sas_shinbun" },
-    { name: "Zenn", icon: "zenn", id: "sasnews", url: "https://zenn.dev/sasnews" },
-    { name: "Qiita", icon: "qiita", id: "SASNEWS", url: "https://qiita.com/SASNEWS" },
-] as const;
-
-/** 1面トップ。headlineは縦見出しになるので短く */
-export const lead: PicturedWork & { headline: [string, string] } = {
-    name: "WebSpatial Compat",
-    headline: ["平らなページが", "空間に飛び出す"],
-    description:
-        "WebSpatial用に作られたサイトを、専用ランタイムのないヘッドセットでも空間に表示するライブラリ。ボタンを1つ押すと、ページの要素が奥行きを持ち、3Dモデルが目の前に出てきます。",
-    tech: "TypeScript、React、Three.js、WebXR",
-    year: 2026,
-    url: "https://sas-news.github.io/webspatial-compat/",
-    repo: "sas-news/webspatial-compat",
-    image: webspatialCompat,
-    alt: "空間に浮かぶWebページと、その手前に立つアメジストの3Dモデル",
-};
-
-export const works: PicturedWork[] = [
+export const stories: Story[] = [
     {
+        area: "lead",
+        name: "WebSpatial Compat",
+        headline: "平らなサイトが空間に",
+        subhead: "専用ランタイム不要 npmで公開",
+        body: [
+            "WebSpatial用に作られたサイトを、専用ランタイムのないヘッドセットでも空間に表示するライブラリ「WebSpatial Compat」をnpmで公開した。WebXRに対応したブラウザーがあれば動く。",
+            "WebSpatialのサイトは、対応していないブラウザーではふつうの平らなページになる。このライブラリを入れるとボタンが一つ増え、押すとサイトが自分の周りに広がる。印を付けた要素は奥行きを持つ板になり、3Dモデルは立体で現れ、リンクは新しいウィンドウを開く。ウィンドウは動かしたり、大きさを変えたりでき、文字は内蔵のキーボードで打つ。",
+            "入力は元のページにそのまま届くため、Reactの状態やフォームは書き換えなくてよい。",
+            "まだ実験段階で、実機での確認はQuest 2の1台だけ。ほかの多くはエミュレーターで確かめている。",
+        ],
+        links: [
+            { label: "デモ", url: "https://sas-news.github.io/webspatial-compat/" },
+            { label: "GitHub", url: "https://github.com/sas-news/webspatial-compat" },
+        ],
+        image: webspatialCompat,
+        alt: "空間に浮かぶWebページと、その手前に立つアメジストの3Dモデル",
+        caption: "ページの手前に立つアメジスト。エミュレーターで撮影",
+    },
+    {
+        area: "shinbun",
         name: "Shinbun",
-        description:
-            "記事を渡すと、日本の新聞の紙面に自動で組んでPDFにするツール。コマンドとMCPから使えます。",
-        tech: "Python",
-        year: 2026,
-        url: "https://sas-news.github.io/shinbun/",
-        repo: "sas-news/shinbun",
+        headline: "原稿渡せば紙面に",
+        subhead: "見出しも罫線も自動で",
+        body: [
+            "記事を渡すと、日本の新聞の紙面に組んでPDFにするツール「Shinbun」を作った。記事の配置、見出しの大きさ、罫線、余白を埋める広告まで自動で決まる。用意するのは見出しと本文だけ。",
+            "1面やスポーツ面など13種類の型がある。コマンドのほか、MCPサーバーとしてAIからも操作できる。写真は白黒とカラーを選べ、A4に分けて印刷して貼り合わせることもできる。",
+        ],
+        links: [
+            { label: "デモ", url: "https://sas-news.github.io/shinbun/" },
+            { label: "GitHub", url: "https://github.com/sas-news/shinbun" },
+        ],
         image: shinbun,
-        alt: "Shinbunで組んだ1面、スポーツ面、社会面",
+        alt: "Shinbunで組んだ架空の新聞の1面",
     },
     {
-        name: "ゆらぐー！",
-        description:
-            "なまえのない生命体を、みんなのひとことで引っ張るパーティーゲーム。ブラウザでもDiscordでも遊べます。",
-        tech: "React、Cloudflare Workers",
-        year: 2026,
-        url: "https://yuragoo.sasnews.dev",
-        repo: "sas-news/yuragoo",
-        image: yuragoo,
-        alt: "ゆらぐー！のタイトルと、緑色の生命体",
-    },
-    {
-        name: "d-OP",
-        description:
-            "dアニメストアのOPとEDだけを抜き出して連続再生する、ChromeとFirefoxの拡張機能。",
-        tech: "WXT、Astro、Cloudflare Workers",
-        year: 2026,
-        url: "https://d-op.sasnews.dev",
-        repo: "sas-news/d-op",
-        image: dOp,
-        alt: "d-OPのロゴと「OPスキップするわけないだろっ」の文字",
-    },
-    {
-        name: "KiteLab",
-        description: "風を読んで凧を揚げつづける、XRift用のワールド。PC、スマホ、VRに対応。",
-        tech: "TypeScript",
-        year: 2026,
-        repo: "sas-news/kitelab",
-        image: kitelab,
-        alt: "夕焼けの平野の上を飛ぶ凧",
-    },
-    {
+        area: "watch",
         name: "SAS-Watch",
-        description:
-            "ESP32-S3で動く自作スマートウォッチ。ファームウェアからAndroidの連携アプリまで作っています。",
-        tech: "C++、LVGL、Kotlin",
-        year: 2026,
-        repo: "sas-news/SAS-Watch",
+        headline: "腕時計も自分で作る",
+        subhead: "ESP32で動くスマートウォッチ",
+        body: [
+            "ESP32-S3を積んだ基板で動くスマートウォッチ「SAS-Watch」を開発している。時計、タイマー、メモ、通知、音楽の操作などを備え、見た目はテーマで着せ替えられる。歩く大会のための専用モードもあり、アプリは後から足せる作りにした。",
+            "ファームウェアはC++で書き、画面はLVGLで描く。パソコンで画面を確かめるシミュレーターと、Androidの連携アプリも作った。実機をふだんから動かしながら開発を続けている。",
+        ],
+        links: [{ label: "GitHub", url: "https://github.com/sas-news/SAS-Watch" }],
         image: sasWatch,
         alt: "SAS-Watchの時計画面2種類",
     },
     {
-        name: "Particle Playground",
-        description:
-            "磁力で粒子の群れを引き寄せ、自分の陣地に集めるブラウザゲーム。2人でも遊べます。",
-        tech: "JavaScript",
-        year: 2026,
-        url: "https://sas-news.github.io/particle-playground/",
-        repo: "sas-news/particle-playground",
-        image: particlePlayground,
-        alt: "左右の陣地の間を粒子の群れが動くゲーム画面",
-    },
-];
-
-/** 画像なしで載せる小さめのもの */
-export const briefs: Work[] = [
-    {
-        name: "Wikipedia Soccer",
-        description:
-            "Wikipediaのリンクをたどり、先に自分のゴール記事へ着いた人が勝つ2人対戦ゲーム。",
-        tech: "TypeScript",
-        year: 2026,
-        url: "https://wiki-soccer.sasnews.dev",
-        repo: "sas-news/Wikipedia-Soccer",
+        area: "kite",
+        name: "KiteLab",
+        headline: "風読み凧揚げ",
+        body: [
+            "風を読んで凧を揚げつづける、XRift用のワールド「KiteLab」を作った。PC、スマホ、VRのどれでも遊べる。",
+            "糸を巻き、出し、切れそうなら逃がす。VRなら両手でたぐることもできる。凧の形や大きさ、しっぽは自分で決められる。凧がなぜ揚がるのかを図で説明した資料も付けた。",
+        ],
+        links: [{ label: "GitHub", url: "https://github.com/sas-news/kitelab" }],
+        image: kitelab,
+        alt: "夕焼けの平野の上を飛ぶ凧",
     },
     {
-        name: "EV3 × Muse Gadget",
-        description:
-            "LEGO EV3をMetaのMuse Gadgetにして、会話とモーター操作をできるようにするもの。",
-        tech: "Python、C",
-        year: 2026,
-        repo: "sas-news/ev3-muse-gadget",
-    },
-    {
-        name: "conoha-port-gate",
-        description: "ConoHa VPSを必要なときだけ作り、終わったら削除するポート開放ツール。",
-        tech: "Python",
-        year: 2026,
-        repo: "sas-news/conoha-port-gate",
-    },
-    {
-        name: "チェックメイゴ",
-        description: "チェスと囲碁を1枚の盤に重ねた、2人用の混合ゲーム。",
-        tech: "JavaScript",
-        year: 2026,
-        url: "https://sas-news.github.io/checkmeigo/",
-        repo: "sas-news/checkmeigo",
-    },
-];
-
-export const pastWorks: PicturedWork[] = [
-    {
+        area: "fes",
         name: "第78回栄光祭 公式サイト",
-        description: "文化祭の公式サイト。コーディングを担当しました。",
-        tech: "Astro、React、Leaflet",
-        year: 2025,
-        url: "https://fes78.eikogakuen.com",
+        headline: "栄光祭サイト",
+        body: [
+            "2025年5月に開かれた第78回栄光祭の公式サイトで、コーディングを担当した。AstroとReactで作り、地図にはLeafletを使った。",
+        ],
+        links: [{ label: "サイト", url: "https://fes78.eikogakuen.com" }],
         image: fes78,
         alt: "第78回栄光祭公式サイトのトップページ",
     },
     {
+        area: "pong",
         name: "Discord Pong",
-        description: "Discordの通話中に遊べるPongゲーム。",
-        tech: "React、Three.js、WebSocket",
-        year: 2024,
-        repo: "sas-news/Discord-Pong",
-        image: discordPong,
-        alt: "3DのPongのゲーム画面",
+        headline: "通話中にPong",
+        body: [
+            "Discordの中で遊べる「Discord Pong」を2024年に作った。Three.jsで描いている。作り方は記事にまとめた。",
+        ],
+        links: [
+            { label: "記事", url: "https://zenn.dev/sasnews/articles/3df0c2608b3230" },
+            { label: "GitHub", url: "https://github.com/sas-news/Discord-Pong" },
+        ],
     },
     {
-        name: "Super SNS Simulator",
-        description: "言語の壁をなくすSNSのモックアップ。",
-        tech: "React、TypeScript",
-        year: 2024,
-        image: superSnsSimulator,
-        alt: "SNSのタイムライン画面",
-    },
-    {
+        area: "art",
         name: "atArt",
-        description: "絵の好きな位置にコメントを付けられる鑑賞アプリ。",
-        tech: "Next.js、Firebase",
-        year: 2023,
-        repo: "EK-FLL/shin_at-art",
-        image: atArt,
-        alt: "神奈川沖浪裏にコメントが付いた画面",
+        headline: "絵にコメント",
+        body: [
+            "絵の好きな位置にコメントを付けられる鑑賞アプリ「atArt」を2023年に作った。Next.jsとFirebaseを使った。",
+        ],
+        links: [{ label: "GitHub", url: "https://github.com/EK-FLL/shin_at-art" }],
     },
 ];
 
+/** 紙面の下の広告欄 */
+export const ads = [
+    {
+        name: "d-OP",
+        kind: "Chrome・Firefox拡張機能",
+        image: dOp,
+        alt: "OPスキップするわけないだろっ d-OP OPだけ見てやろうってんだ",
+        url: "https://d-op.sasnews.dev",
+        repo: "https://github.com/sas-news/d-op",
+    },
+    {
+        name: "ゆらぐー！",
+        kind: "2〜6人用パーティーゲーム",
+        image: yuragoo,
+        alt: "ゆらぐー！ なまえのない生命体を、みんなのひとことで引っ張るパーティーゲーム。",
+        url: "https://yuragoo.sasnews.dev",
+        repo: "https://github.com/sas-news/yuragoo",
+    },
+    {
+        name: "Wikipedia Soccer",
+        kind: "2人対戦ゲーム",
+        copy: ["リンクをたどって", "先にゴールへ。"],
+        note: "二人で同じページを引っぱり合うWikipediaゲーム",
+        url: "https://wiki-soccer.sasnews.dev",
+        repo: "https://github.com/sas-news/Wikipedia-Soccer",
+    },
+];
+
+export const accounts = [
+    { name: "GitHub", id: "sas-news", url: "https://github.com/sas-news" },
+    { name: "X", id: "sas_shinbun", url: "https://x.com/sas_shinbun" },
+    { name: "Zenn", id: "sasnews", url: "https://zenn.dev/sasnews" },
+    { name: "Qiita", id: "SASNEWS", url: "https://qiita.com/SASNEWS" },
+];
+
+export const email = "contact@sasnews.dev";
+
+/** 新しい順 */
 export const articles = [
     {
         title: "ConoHa APIでVPSを生やしては消したい",
         url: "https://qiita.com/SASNEWS/items/3bed0d119a55963a4df5",
-        site: "Qiita",
-        date: "2026-12-06",
     },
     {
         title: "Pybricksでシリアル通信してみる",
         url: "https://qiita.com/SASNEWS/items/9c2f3e521a0ba01d1aad",
-        site: "Qiita",
-        date: "2025-09-03",
     },
     {
         title: "PongゲームのDiscord アクティビティを自作する",
         url: "https://zenn.dev/sasnews/articles/3df0c2608b3230",
-        site: "Zenn",
-        date: "2025-05-14",
     },
     {
         title: "全力で爆速にするAstro",
         url: "https://zenn.dev/sasnews/articles/5a0f8d40b889d5",
-        site: "Zenn",
-        date: "2024-06-19",
     },
     {
         title: "EV3のOSと言語を完全に理解する",
         url: "https://zenn.dev/sasnews/articles/c98fd688200a6d",
-        site: "Zenn",
-        date: "2023-10-28",
     },
 ];
 
 export const skills = [
-    { label: "言語", items: "TypeScript、JavaScript、HTML、CSS、Python、Java、C++" },
-    { label: "Web", items: "Astro、React、Next.js、Vite、Three.js、Cloudflare Workers" },
-    { label: "ハードウェア", items: "LEGO EV3 / SPIKE、ESP32、Arduino、Raspberry Pi" },
-    { label: "環境", items: "Arch Linux、VS Code、Git、Bun" },
-    {
-        label: "映像・デザイン",
-        items: "After Effects、Premiere Pro、Photoshop、Blender、Unity、Figma",
-    },
+    { label: "言語", items: "TypeScript、Python、Java、C++" },
+    { label: "Web", items: "Astro、React、Next.js、Three.js" },
+    { label: "電子", items: "EV3、ESP32、Arduino" },
+    { label: "制作", items: "After Effects、Blender、Figma" },
 ];

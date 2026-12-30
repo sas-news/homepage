@@ -1,0 +1,60 @@
+---
+import { Image } from "astro:assets";
+import type { Story } from "@/data";
+import Tate from "./Tate.astro";
+
+interface Props {
+    story: Story;
+}
+const { story } = Astro.props;
+const lead = story.area === "lead";
+---
+
+<article class={story.area}>
+    <h2>
+        <a href={story.links[0].url} aria-label={`${story.name}: ${story.headline}`}>
+            <span class="head">
+                <Tate text={story.headline} />
+            </span>
+            {story.subhead && (
+                <span class="sub">
+                    <Tate text={story.subhead} />
+                </span>
+            )}
+        </a>
+    </h2>
+    {story.image && (
+        <figure>
+            <Image
+                src={story.image}
+                alt={story.alt ?? ""}
+                format="avif"
+                quality={50}
+                widths={lead ? [480, 760, 1200] : [380, 640]}
+                sizes={
+                    lead
+                        ? "(width < 760px) 100vw, 746px"
+                        : "(width < 700px) 100vw, (width < 1240px) 350px, 342px"
+                }
+                loading={lead ? "eager" : "lazy"}
+                fetchpriority={lead ? "high" : undefined}
+            />
+            {story.caption && <figcaption>{story.caption}</figcaption>}
+        </figure>
+    )}
+    <div class="body">
+        <div class="dan">
+            {story.body.map((paragraph, i) => (
+                <p>
+                    <Tate text={paragraph} />
+                    {i === story.body.length - 1 &&
+                        story.links.map((link) => (
+                            <a href={link.url} aria-label={`${story.name}の${link.label}`}>
+                                {link.label}
+                            </a>
+                        ))}
+                </p>
+            ))}
+        </div>
+    </div>
+</article>
