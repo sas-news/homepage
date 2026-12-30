@@ -1,31 +1,214 @@
 ---
-import "@styles/global.css";
+import { Image } from "astro:assets";
+import { existsSync, readdirSync } from "node:fs";
+import gothic from "@/assets/fonts/front-gothic-japanese.woff2?url";
+import mincho from "@/assets/fonts/front-mincho-japanese.woff2?url";
+import "@/assets/styles/fonts-front.css";
+import { works } from "@/catalog";
+import Story from "@/components/Story.astro";
+import { accounts, ads, articles, boxes, email, issued, skills, stories, taglines } from "@/data";
+import Layout from "@/layouts/Layout.astro";
 
-import Layout from "@layouts/Layout.astro";
-import Top from "@components/Top.astro";
-import SNS from "@components/SNS.astro";
-import Skills from "@components/Skills.astro";
-import Showcase from "@components/Showcase.astro";
-import Footer from "@components/Footer.astro";
+// 連絡先のemail_offは、Cloudflareが復号用のスクリプトを足すのを防ぐ
+const now = new Date(`${issued}T00:00:00+09:00`);
+const number =
+    (existsSync("public/issues")
+        ? readdirSync("public/issues").filter((name) => /^\d{4}-/.test(name)).length
+        : 0) + 1;
+for (const { name } of [...stories, ...ads])
+    if (!works.some((work) => work.name === name))
+        throw new Error(`「${name}」が src/catalog.ts の目録にありません`);
+const format = (locale: string, options: Intl.DateTimeFormatOptions) =>
+    new Intl.DateTimeFormat(locale, { timeZone: "Asia/Tokyo", ...options }).format(now);
+const year = format("ja-JP", { year: "numeric" });
+const era = format("ja-JP-u-ca-japanese", { era: "long", year: "numeric" });
+const weekday = format("ja-JP", { weekday: "long" });
+const day = format("ja-JP", { month: "long", day: "numeric" });
 ---
 
-<Layout>
-    <Top />
-    <main>
-        <SNS />
-        <Skills />
-        <Showcase />
-    </main>
-    <Footer />
+<Layout fonts={[mincho, gothic]}>
+    <div class="sheet">
+        <p class="margin">
+            <span>
+                {year}({era}) {weekday} 第{number}号
+            </span>
+            <span id="load"></span>
+            <span>SAS新聞 (1)</span>
+        </p>
+
+        <div class="page">
+            <header>
+                <h1>SAS新聞</h1>
+                <p class="date">{day}</p>
+                <p class="tagline">
+                    {taglines[0]}
+                    <br />
+                    {taglines[1]}
+                </p>
+            </header>
+
+            {stories.map((story) => (
+                <Story story={story} />
+            ))}
+
+            <aside>
+                <section class="go">
+                    <h2>{boxes.accounts}</h2>
+                    <ul class="accounts">
+                        {accounts.map((account) => (
+                            <li>
+                                <a href={account.url} rel="me">
+                                    <b>{account.name}</b>
+                                    <span>{account.id}</span>
+                                </a>
+                            </li>
+                        ))}
+                        <li>
+                            <Fragment
+                                set:html={`<!--email_off--><a href="mailto:${email}">${email}</a><!--/email_off-->`}
+                            />
+                        </li>
+                    </ul>
+                </section>
+                <section class="go">
+                    <h2>{boxes.articles}</h2>
+                    <ul>
+                        {articles.map((article) => (
+                            <li>
+                                <a href={article.url}>{article.title}</a>
+                            </li>
+                        ))}
+                        <li>
+                            <a href="/archive/">
+                                <b>{boxes.all}</b>
+                            </a>
+                        </li>
+                    </ul>
+                </section>
+                <section>
+                    <h2>{boxes.skills}</h2>
+                    <dl>
+                        {skills.map((skill) => (
+                            <div>
+                                <dt>{skill.label}</dt>
+                                <dd>{skill.items}</dd>
+                            </div>
+                        ))}
+                    </dl>
+                </section>
+            </aside>
+        </div>
+
+        <div class="ads">
+            {ads.map((ad) => (
+                <section>
+                    <a href={ad.url} class="art" aria-label={ad.name}>
+                        <Image
+                            src={ad.image}
+                            alt={ad.alt}
+                            format="avif"
+                            quality={55}
+                            widths={[400, 800]}
+                            sizes="(width < 700px) 100vw, (width < 1240px) 234px, 392px"
+                        />
+                    </a>
+                    <p>
+                        <a href={ad.url}>
+                            <b>{ad.name}</b>
+                        </a>
+                        <span>{ad.kind}</span>
+                        <a href={ad.repo} aria-label={`${ad.name}のGitHub`}>
+                            GitHub
+                        </a>
+                    </p>
+                </section>
+            ))}
+        </div>
+
+        <p class="margin end">
+            <span>&copy; {year} SAS新聞</span>
+            <a href="https://github.com/sas-news/homepage">このサイトのソースコード</a>
+        </p>
+    </div>
 </Layout>
 
-<style>
-    main {
-        display: flex;
-        flex-direction: column;
-        gap: 2.5rem;
-        max-width: 800px;
-        margin-inline: auto;
-        padding: 1rem;
-    }
-</style>
+{/*
+ * 狭い画面では、本文が収まる最少の段数を求め、最後の段が余らないよう段の丈を詰める。
+ * 寸法の読み取りをまとめ、レイアウト計算を数回で済ませる。
+ * 最初の描画の前に決めるため、読み込んだその場で実行する。
+ * 700px以上の凧(kite)は、右に並ぶ記事と高さをそろえるため2段以上で組む。
+ * charsの下限: 1字の高さは14.08px、段の間は18px。見出しより短くはしない
+ */}
+<script is:inline>
+    (() => {
+        const LINE = 25;
+        const items = [...document.querySelectorAll("article")].map((article) => ({
+            body: article.querySelector(".body"),
+            dan: article.querySelector(".dan"),
+            spans: article.matches(".lead") ? [] : article.querySelectorAll("h2 a > span"),
+            lines: 0,
+            min: 1,
+            room: 0,
+            head: 0,
+            dans: 1,
+            chars: 13,
+        }));
+        const range = document.createRange();
+        const set = ({ body }, name, value) => body.style.setProperty(name, value);
+
+        const fit = () => {
+            for (const { body, dan } of items) {
+                body.removeAttribute("style");
+                dan.removeAttribute("style");
+            }
+            if (innerWidth >= 1240) return;
+
+            for (const item of items) set(item, "--dans", 1);
+            for (const item of items) {
+                item.lines = Math.round(item.dan.offsetWidth / LINE);
+                item.room = Math.floor(item.body.clientWidth / LINE);
+                item.head = 0;
+                item.min = innerWidth >= 700 && item.body.closest(".kite") ? 2 : 1;
+                for (const span of item.spans) {
+                    range.selectNodeContents(span);
+                    item.head = Math.max(item.head, range.getBoundingClientRect().height);
+                }
+            }
+            const plan = (item, dans) => {
+                const least = (item.head - 18 * (dans - 1)) / dans / 14.08;
+                const even = (13 * item.lines) / (item.room * dans);
+                item.dans = dans;
+                item.chars = Math.min(13, Math.max(8, Math.ceil(Math.max(least, even))));
+            };
+            for (const item of items) {
+                plan(item, Math.max(item.min, Math.ceil(item.lines / item.room)));
+                item.dan.style.columnFill = "auto";
+                item.dan.style.width = `${item.room * LINE}px`;
+            }
+            for (let rest = items; rest.length;) {
+                for (const item of rest) {
+                    set(item, "--dans", item.dans);
+                    set(item, "--chars", item.chars);
+                }
+                rest = rest.filter(({ dan }) => dan.scrollHeight > dan.clientHeight + 1);
+                for (const item of rest) {
+                    if (item.chars < 13) item.chars++;
+                    else plan(item, item.dans + 1);
+                }
+            }
+        };
+
+        let width = innerWidth;
+        fit();
+        document.fonts.ready.then(() => width < 1240 && fit());
+        addEventListener("resize", () => {
+            if (width === innerWidth) return;
+            width = innerWidth;
+            fit();
+        });
+        addEventListener("load", () => {
+            document.getElementById("load").textContent =
+                `${Math.round(performance.now())}ミリ秒で配達`;
+        });
+    })();
+</script>

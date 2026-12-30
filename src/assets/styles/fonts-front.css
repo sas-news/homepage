@@ -1,0 +1,47 @@
+/* 書体は scripts/fonts.ts が作る。元はいずれもSIL OFL 1.1 */
+@font-face {
+    font-family: "Mincho";
+    font-weight: 500;
+    src: url("../fonts/front-mincho-japanese.woff2") format("woff2");
+    font-display: swap;
+}
+@font-face {
+    font-family: "Mincho Latin";
+    font-weight: 500;
+    src: url("../fonts/front-mincho-latin.woff2") format("woff2");
+    font-display: swap;
+}
+@font-face {
+    font-family: "Mincho";
+    font-weight: 900;
+    src: url("../fonts/front-mincho-bold-japanese.woff2") format("woff2");
+    font-display: swap;
+}
+@font-face {
+    font-family: "Mincho Latin";
+    font-weight: 900;
+    src: url("../fonts/front-mincho-bold-latin.woff2") format("woff2");
+    font-display: swap;
+}
+@font-face {
+    font-family: "Gothic";
+    font-weight: 900;
+    src: url("../fonts/front-gothic-japanese.woff2") format("woff2");
+    font-display: swap;
+}
+@font-face {
+    font-family: "Gothic Latin";
+    font-weight: 900;
+    src: url("../fonts/front-gothic-latin.woff2") format("woff2");
+    font-display: swap;
+}
+@font-face {
+    font-family: "Title";
+    src: url("../fonts/front-title-japanese.woff2") format("woff2");
+    font-display: swap;
+}
+@font-face {
+    font-family: "Title Latin";
+    src: url("../fonts/front-title-latin.woff2") format("woff2");
+    font-display: swap;
+}

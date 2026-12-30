@@ -3,24 +3,26 @@
   "type": "module",
   "version": "0.0.1",
   "scripts": {
-    "dev": "astro dev",
-    "build": "astro check && tsc --noEmit && astro build",
+    "dev": "bun run fonts && astro dev",
+    "build": "bun run fonts && astro check && astro build",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "fonts": "bun scripts/fonts.ts",
+    "articles": "bun scripts/articles.ts",
+    "new-issue": "bun scripts/new-issue.ts"
   },
   "dependencies": {
-    "@astrojs/mdx": "^4.3.4",
-    "@astrojs/sitemap": "^3.6.0",
-    "@playform/compress": "^0.2.0",
-    "astro": "^5.13.5",
-    "astro-compressor": "^1.1.2",
-    "astro-icon": "^1.1.5"
+    "@astrojs/sitemap": "^3.7.8",
+    "astro": "^7.5.5"
   },
   "devDependencies": {
-    "@iconify-json/ic": "^1.2.4",
-    "@iconify-json/simple-icons": "^1.2.51",
-    "@iconify-json/skill-icons": "^1.2.3",
-    "prettier": "3.6.2",
-    "prettier-plugin-astro": "0.14.1"
+    "@astrojs/check": "^0.9.12",
+    "@fontsource/noto-sans-jp": "^6.0.1",
+    "@fontsource/noto-serif-jp": "^6.0.1",
+    "@fontsource/shippori-mincho-b1": "^6.0.1",
+    "prettier": "^3.10.3",
+    "prettier-plugin-astro": "^1.1.2",
+    "subset-font": "^2.10.0",
+    "typescript": "6"
   }
 }
