@@ -62,7 +62,7 @@ PC版は大きさの決まった1枚の紙面です。文章を増減したら�
 
 ## 名刺のQRコード
 
-名刺には `https://sasnews.dev/card` を刷ってあります。`public/_redirects` で1面を見せているので、消さないでください。
+名刺には `https://sasnews.dev/card` を刷ってあります。`public/_redirects` で1面へ転送しているので、消さないでください。
 
 ## ビルド
 
